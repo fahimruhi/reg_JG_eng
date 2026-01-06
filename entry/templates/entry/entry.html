@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Entry Page</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Entries</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>section</th>
+        <th>email</th>
+        <th>mobile</th>
+        <th>sign</th>
+    </tr>
+
+    {% for entry in entries %}
+    <tr>
+        <td>{{ entry.name }}</td>
+        <td>{{ entry.section }}</td>
+        <td>{{ entry.email }}</td>
+        <td>{{ entry.mobile }}</td>
+        <td>
+            <img src="{{ entry.sign.url }}" width="100">
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No entries yet</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<!-- New Entry Button -->
+<button id="show-form-btn">New Entry</button>
+
+<!-- Entry Form (hidden initially) -->
+<div id="entry-form" style="display: none;">
+    <h3>Add New Entry</h3>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Entry</button>
+    </form>
+</div>
+
+<script>
+    const showFormBtn = document.getElementById('show-form-btn');
+    const entryForm = document.getElementById('entry-form');
+
+    showFormBtn.addEventListener('click', function() {
+        entryForm.style.display = "block";  // show form
+        showFormBtn.style.display = "none"; // hide the button
+    });
+</script>
+</body>
+</html>

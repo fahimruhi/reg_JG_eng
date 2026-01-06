@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+media/
+
+# Virtual environment
+venv/
+env/
+
+# IDE / Editor
+.vscode/
+.idea/
+
+
+# IDE / Editor
+.vscode/
+.idea/
